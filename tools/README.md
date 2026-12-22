@@ -14,4 +14,16 @@ Phone numbers are normalized (spaces, dashes and brackets removed) and
 validated first, so a bad number fails loudly instead of producing a
 dead link.
 
+## Lead-list dedupe
+
+Cleans a lead CSV before outreach: keeps the first row per phone
+number (formatting differences still count as duplicates), drops
+do-not-contact numbers from a blocklist (e.g. people who replied
+STOP), and reports invalid numbers instead of silently keeping them.
+
+```bash
+python3 tools/lead_dedupe.py leads.csv --blocklist stop.txt > clean.csv
+# stderr: kept 82, duplicates 3, blocked 1, invalid 0
+```
+
 Tests: `python3 -m unittest discover -s tests -v`
