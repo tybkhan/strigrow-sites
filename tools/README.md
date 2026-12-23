@@ -26,4 +26,17 @@ python3 tools/lead_dedupe.py leads.csv --blocklist stop.txt > clean.csv
 # stderr: kept 82, duplicates 3, blocked 1, invalid 0
 ```
 
+## Send-window check
+
+Checks the lead's local time before messaging, so outreach does not
+land in the middle of their night. Default window 09:00-20:00 local,
+configurable per campaign; exit code 1 when outside the window, so
+it can gate a sending script.
+
+```bash
+python3 tools/send_window.py America/Toronto
+python3 tools/send_window.py Europe/London --start 10 --end 16
+# Europe/London 2026-12-23 14:32 GMT -> inside window (10:00-16:00)
+```
+
 Tests: `python3 -m unittest discover -s tests -v`
