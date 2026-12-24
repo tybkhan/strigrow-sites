@@ -39,4 +39,18 @@ python3 tools/send_window.py Europe/London --start 10 --end 16
 # Europe/London 2026-12-23 14:32 GMT -> inside window (10:00-16:00)
 ```
 
+## SMS segment counter
+
+Counts how many billed SMS segments a message will use. Plain GSM-7
+text fits 160 characters per segment, but one smart quote, em dash or
+emoji switches the whole message to UCS-2 (70 per segment), so a
+150-character text can quietly cost 3 segments. This names the
+characters forcing UCS-2 so they can be swapped before sending.
+
+```bash
+python3 tools/sms_segments.py "Hi, do you cover my area?"
+# GSM-7, 25/160 units, 1 segment, 135 left
+python3 tools/sms_segments.py --file message.txt
+```
+
 Tests: `python3 -m unittest discover -s tests -v`
