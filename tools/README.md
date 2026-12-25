@@ -54,3 +54,17 @@ python3 tools/sms_segments.py --file message.txt
 ```
 
 Tests: `python3 -m unittest discover -s tests -v`
+
+## Reply classifier
+
+Sorts a short outreach reply into opt-out, wrong number,
+not-interested, interested, question, or unclear — in that safety
+order, so "thanks, but stop" is never treated as interest and an
+opt-out is never answered. Anything it cannot place goes to a human.
+
+```bash
+python3 tools/reply_classifier.py "STOP"
+# opt_out (do_not_contact)
+python3 tools/reply_classifier.py "Sure, send it over"
+# interested (reply)
+```
