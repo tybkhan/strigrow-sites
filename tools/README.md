@@ -68,3 +68,18 @@ python3 tools/reply_classifier.py "STOP"
 python3 tools/reply_classifier.py "Sure, send it over"
 # interested (reply)
 ```
+
+## Follow-up scheduler
+
+Works out when to follow up an outreach thread from the reply
+category: interested/question/unclear after 1 business day, no reply
+after 3 business days, and never for opt-out, wrong number, or
+not-interested. Weekends are skipped so a follow-up does not land
+while a small business is closed.
+
+```bash
+python3 tools/follow_up.py 2026-12-24 no_reply
+# 2026-12-29 (3 business day(s) later)
+python3 tools/follow_up.py 2026-12-24 opt_out
+# never (do not contact)
+```
