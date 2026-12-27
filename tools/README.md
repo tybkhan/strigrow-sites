@@ -83,3 +83,16 @@ python3 tools/follow_up.py 2026-12-24 no_reply
 python3 tools/follow_up.py 2026-12-24 opt_out
 # never (do not contact)
 ```
+
+## Lead score
+
+Scores a local-business lead 0-100 by signs it can actually pay:
+review volume, rating, a small team, ads already running, and a
+textable number. Every point is explained, so a lead list can be
+worked best-first. A business that already has a website is marked
+skip for a no-website offer, however strong it is.
+
+```bash
+python3 tools/lead_score.py --reviews 84 --rating 4.9 --team 4 --ads --textable
+# 95/100 high (reviews +25, rating +20, team +20, ads +20, textable +10)
+```
