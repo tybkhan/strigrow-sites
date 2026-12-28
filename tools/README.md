@@ -96,3 +96,18 @@ skip for a no-website offer, however strong it is.
 python3 tools/lead_score.py --reviews 84 --rating 4.9 --team 4 --ads --textable
 # 95/100 high (reviews +25, rating +20, team +20, ads +20, textable +10)
 ```
+
+## Client math
+
+Works out how many monthly clients a revenue target really needs when
+the price is billed in one currency and the target is in another:
+per-client value, clients needed (rounded up, never down), what that
+many clients bring in, and an optional buffer so one cancellation
+does not drop the month below target.
+
+```bash
+python3 tools/client_math.py --target 70000 --price 149 --rate 62
+# per client: 9238.00 | clients needed: 8 | monthly: 73904.00 (surplus 3904.00)
+python3 tools/client_math.py --target 70000 --price 149 --rate 62 --buffer 1
+# per client: 9238.00 | clients needed: 9 | monthly: 83142.00 (surplus 13142.00)
+```
