@@ -111,3 +111,17 @@ python3 tools/client_math.py --target 70000 --price 149 --rate 62
 python3 tools/client_math.py --target 70000 --price 149 --rate 62 --buffer 1
 # per client: 9238.00 | clients needed: 9 | monthly: 83142.00 (surplus 13142.00)
 ```
+
+## Preview slug
+
+Builds the slug for a client homepage preview link from the business
+name and city: accents normalised, "&" becomes "and", punctuation
+dropped, length capped at a word boundary so the link still reads
+like a name when pasted into a text.
+
+```bash
+python3 tools/preview_slug.py "Quality Home Renovation" Belleville
+# quality-home-renovation-belleville-preview
+python3 tools/preview_slug.py "Café & Fils" Montréal
+# cafe-and-fils-montreal-preview
+```
